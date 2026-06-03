@@ -13,6 +13,8 @@
 - Criterios de aceptacion:
 	- Con ambos campos vacios, se muestra todo el historico disponible.
 	- Con uno o ambos campos informados, toda la pagina usa el mismo filtro de fechas.
+	- Si solo hay fecha de inicio, se envia solo `start_date` y el filtro aplica desde esa fecha en adelante.
+	- Si solo hay fecha de fin, se envia solo `end_date` y el filtro aplica hasta esa fecha.
 	- Se muestra el rango valido (`min_date` a `max_date`) cerca de los inputs.
 	- Si facetas falla, se muestra fallback explicito sin romper el dashboard.
 - Contexto:
@@ -51,6 +53,8 @@
 - Criterios de aceptacion:
 	- Se renderizan dos secciones paralelas (B2B y B2C) con su top 5 de categorias de ingreso.
 	- Cada fila muestra categoria, total de ingresos y porcentaje sobre total del grupo.
+	- Si el top-5 de B2B esta vacio, el panel B2B muestra un estado vacio explicito y el panel B2C mantiene su render normal.
+	- Si el top-5 de B2C esta vacio, el panel B2C muestra un estado vacio explicito y el panel B2B mantiene su render normal.
 	- Debajo de ambas secciones se muestra un grafico unico con total B2B vs total B2C.
 	- El filtro de fechas actualiza tablas y grafico de manera sincronizada.
 - Contexto:
