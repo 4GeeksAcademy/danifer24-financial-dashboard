@@ -1,8 +1,10 @@
-import type { BusinessType, GroupBy, OperationType, ISODateString } from './api-types'
+import type { BusinessType, GroupBy, OperationType } from './api-types'
 
 export type DateRangeFilter = {
-	start_date?: ISODateString
-	end_date?: ISODateString
+	/** yyyy-mm-dd */
+	start_date?: string
+	/** yyyy-mm-dd */
+	end_date?: string
 }
 
 export type AlertParams = DateRangeFilter & {
